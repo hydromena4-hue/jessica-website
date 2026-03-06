@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Jessica ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --text-color: #5a3e46;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating Background Elements */
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Content Wrapper */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.3);
+            width: 90%;
+            box-sizing: border-box;
+        }
+
+        /* Love Letter Typing Effect */
+        .letter-container {
+            min-height: 250px;
+        }
+        
+        #typed-letter {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: var(--text-color);
+            animation: blink 0.7s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Interactive Butterfly */
+        .butterfly-interactive {
+            position: fixed;
+            font-size: 2.5rem;
+            cursor: grab;
+            z-index: 100;
+            user-select: none;
+            touch-action: none;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            animation: flap 0.3s infinite alternate;
+        }
+
+        .butterfly-interactive:active {
+            cursor: grabbing;
+        }
+
+        @keyframes flap {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0.4); }
+        }
+
+        /* Music Player Controls */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 1.5rem;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Lightbox for Photos */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 182, 193, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.8), 0 0 80px rgba(255, 105, 180, 0.6);
+            border: 5px solid white;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--primary-pink);
+            cursor: pointer;
+        }
+
+        /* Big Glowing Button */
+        .magic-btn {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 117, 140, 0.6), inset 0 0 10px rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            margin-bottom: 50px;
+            animation: pulse 2s infinite;
+        }
+
+        .magic-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(255, 117, 140, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(255, 117, 140, 0.9); }
+            100% { box-shadow: 0 0 20px rgba(255, 117, 140, 0.6); }
+        }
+
+        /* Fast surprise animations */
+        .surprise-element {
+            position: fixed;
+            z-index: 150;
+            animation: explodeOut 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes explodeOut {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="romantic-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-controls" onclick="toggleMusic()" id="music-btn">🎵</div>
+
+    <div id="background-canvas"></div>
+
+    <div class="container">
+        
+        <div class="glass-panel letter-container">
+            <div id="typed-letter"></div><span class="cursor" id="cursor"></span>
+        </div>
+
+        <div class="glass-panel">
+            <h2 style="text-align: center; margin-top: 0;">My Beautiful Jessica 💕</h2>
+            <div class="gallery">
+                <img src="image1.png" alt="Jessica" onclick="openLightbox(this.src)">
+                <img src="image2.png" alt="Jessica" onclick="openLightbox(this.src)">
+                <img src="image3.png" alt="Jessica" onclick="openLightbox(this.src)">
+            </div>
+        </div>
+
+        <button class="magic-btn" onclick="triggerMagic()">Jessica, click here ❤️</button>
+
+    </div>
+
+    <div id="lightbox">
+        <img id="lightbox-img" src="" alt="Glowing Jessica">
+        <button class="close-btn" onclick="closeLightbox()">Close 🌸</button>
+    </div>
+
+    <script>
+        /* --- 1. Typing Love Letter --- */
+        const loveLetter = `My Dearest Jessica 💕,\n\nFrom the moment I met you, my world became so much brighter. Your smile lights up my darkest days, and your laugh is my favorite song 🎵.\n\nI made this little space on the internet just for you, to remind you of how beautiful, amazing, and deeply loved you are.\n\nYou are my dream come true ✨.\n\nForever yours,\n❤️`;
+        
+        const typedTextElement = document.getElementById('typed-letter');
+        let charIndex = 0;
+
+        function typeLetter() {
+            if (charIndex < loveLetter.length) {
+                typedTextElement.textContent += loveLetter.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeLetter, 50); // Speed of typing
+            } else {
+                document.getElementById('cursor').style.display = 'none';
+            }
+        }
+
+        // Start typing after a short delay
+        setTimeout(typeLetter, 1000);
+
+        /* --- 2. Ambient Floating Background --- */
+        const bgElements = ['❤️', '✨', '🌸', '🎈', '💕'];
+        const canvas = document.getElementById('background-canvas');
+
+        function createFloatingElement() {
+            const el = document.createElement('div');
+            el.classList.add('floating-item');
+            el.innerText = bgElements[Math.floor(Math.random() * bgElements.length)];
+            
+            // Randomize position, size, and duration
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            
+            canvas.appendChild(el);
+
+            // Remove element after animation ends
+            setTimeout(() => {
+                el.remove();
+            }, 10000);
+        }
+
+        setInterval(createFloatingElement, 400);
+
+        /* --- 3. Interactive Draggable Butterflies --- */
+        function createDraggableButterfly() {
+            const butterfly = document.createElement('div');
+            butterfly.classList.add('butterfly-interactive');
+            butterfly.innerText = '🦋';
+            
+            // Start somewhere random
+            let x = Math.random() * (window.innerWidth - 50);
+            let y = Math.random() * (window.innerHeight - 50);
+            butterfly.style.left = x + 'px';
+            butterfly.style.top = y + 'px';
+
+            document.body.appendChild(butterfly);
+
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+            let xOffset = 0;
+            let yOffset = 0;
+
+            function dragStart(e) {
+                if (e.type === "touchstart") {
+                    initialX = e.touches[0].clientX - xOffset;
+                    initialY = e.touches[0].clientY - yOffset;
+                } else {
+                    initialX = e.clientX - xOffset;
+                    initialY = e.clientY - yOffset;
+                }
+                isDragging = true;
+            }
+
+            function dragEnd() {
+                isDragging = false;
+            }
+
+            function drag(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                    if (e.type === "touchmove") {
+                        currentX = e.touches[0].clientX - initialX;
+                        currentY = e.touches[0].clientY - initialY;
+                    } else {
+                        currentX = e.clientX - initialX;
+                        currentY = e.clientY - initialY;
+                    }
+                    xOffset = currentX;
+                    yOffset = currentY;
+                    
+                    butterfly.style.transform = `translate(${currentX}px, ${currentY}px)`;
+                }
+            }
+
+            butterfly.addEventListener("touchstart", dragStart, { passive: false });
+            butterfly.addEventListener("touchend", dragEnd, { passive: false });
+            butterfly.addEventListener("touchmove", drag, { passive: false });
+
+            butterfly.addEventListener("mousedown", dragStart);
+            document.addEventListener("mouseup", dragEnd);
+            document.addEventListener("mousemove", drag);
+        }
+
+        // Add 3 interactive butterflies
+        for(let i=0; i<3; i++) {
+            createDraggableButterfly();
+        }
+
+        /* --- 4. Music Player --- */
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = '🎵';
+            } else {
+                music.play().catch(() => alert('Please interact with the screen first to play audio!'));
+                musicBtn.innerText = '⏸️';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        /* --- 5. Lightbox for Photos --- */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        /* --- 6. The Magic Button Surprise --- */
+        function triggerMagic() {
+            const surpriseItems = ['🎈', '🦋', '🌸', '❤️', '✨'];
+            const rect = document.querySelector('.magic-btn').getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 50; i++) {
+                const el = document.createElement('div');
+                el.classList.add('surprise-element');
+                el.innerText = surpriseItems[Math.floor(Math.random() * surpriseItems.length)];
+                
+                el.style.left = startX + 'px';
+                el.style.top = startY + 'px';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+                // Calculate random explosion directions
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 300 + 100; // Fly distance
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = Math.sin(angle) * distance - 200 + 'px'; // Bias upwards
+                const rot = Math.random() * 720 - 360 + 'deg';
+
+                el.style.setProperty('--tx', tx);
+                el.style.setProperty('--ty', ty);
+                el.style.setProperty('--rot', rot);
+
+                document.body.appendChild(el);
+
+                // Cleanup
+                setTimeout(() => {
+                    el.remove();
+                }, 2000);
+            }
+            
+            // If music isn't playing yet, start it!
+            if(!isPlaying) toggleMusic();
+        }
+    </script>
+</body>
+</html>
