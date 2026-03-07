@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessica, My Love Story</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="romantic-bg"></div>
+  <div id="sparkle-layer" aria-hidden="true"></div>
+  <div id="heart-layer" aria-hidden="true"></div>
+  <div id="petal-layer" aria-hidden="true"></div>
+  <div id="flower-layer" aria-hidden="true"></div>
+  <div id="butterfly-layer" aria-hidden="true"></div>
+
+  <header class="top-controls">
+    <button id="music-toggle" class="music-btn" aria-label="Play romantic music">▶ Music</button>
+  </header>
+
+  <main class="scene">
+    <h1 class="title">For My Jessica ❤️</h1>
+    <p class="subtitle">Tap the magical book and open our love story.</p>
+
+    <section class="book-area" aria-live="polite">
+      <div id="book" class="book" role="button" tabindex="0" aria-label="Open magical book">
+        <div class="book-shell">
+          <div class="book-spine"></div>
+          <div class="book-cover front-cover">
+            <div class="cover-content">
+              <span class="cover-small">A Love Story</span>
+              <span class="cover-name">Jessica</span>
+              <span class="cover-heart">💖</span>
+            </div>
+          </div>
+
+          <div class="book-pages">
+            <div class="page left-page">
+              <h2>My Dearest Jessica,</h2>
+              <div class="letter-scroll" id="letter-scroll">
+                <p>
+                  From the first moment you smiled at me, my world felt softer, warmer, and full of wonder.
+                  You are the kind of love people write songs about, the kind of miracle people wait a lifetime for.
+                </p>
+                <p>
+                  Thank you for being my safe place, my laughter on difficult days, and my calm in every storm.
+                  You make ordinary moments feel magical just by being there.
+                </p>
+                <p>
+                  I love your heart, your kindness, your strength, and the way you care so deeply.
+                  I love how your eyes shine when you are excited, how your voice comforts me,
+                  and how life feels more beautiful with you in it.
+                </p>
+                <p>
+                  I am so grateful for you, Jessica. Grateful for every memory, every hug, every little conversation,
+                  and every dream we are building together.
+                </p>
+                <p>
+                  No matter where life takes us, I promise to choose you, cherish you, and love you with all I am.
+                  You are my favorite chapter and my forever story.
+                </p>
+                <p class="letter-sign">
+                  Forever yours,<br />
+                  Your loving boyfriend 💌
+                </p>
+              </div>
+            </div>
+
+            <div class="page right-page">
+              <h2>Our Memories ✨</h2>
+              <p class="memory-tip">
+                Replace these photos in the HTML by editing the <code>memoryPhotos</code> list in <code>script.js</code>.
+              </p>
+              <div class="memory-grid" id="memory-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="open-hint" class="open-hint">Click the book to open the surprise.</p>
+    </section>
+  </main>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="romantic-song.mp3/ONLY_spotdown.org.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
